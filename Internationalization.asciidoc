@@ -1,0 +1,177 @@
+
+---
+
+## 📄 **Página 6: Internationalization.md**
+
+```markdown
+# 🌐 Internationalization
+
+The Skill Editor supports multiple languages through resource bundle files.
+
+## Supported Languages
+
+| Flag | Language | Locale | File |
+|------|----------|--------|------|
+| 🇬🇧 | English | en | `Messages_en.properties` |
+| 🇵🇹 | Portuguese (Portugal) | pt_PT | `Messages_pt_PT.properties` |
+| 🇪🇸 | Spanish | es_ES | `Messages_es_ES.properties` |
+| 🇫🇷 | French | fr_FR | `Messages_fr_FR.properties` |
+| 🇩🇪 | German | de_DE | `Messages_de_DE.properties` |
+| 🇷🇴 | Romanian | ro_RO | `Messages_ro_RO.properties` |
+| 🇯🇵 | Japanese | ja_JA | `Messages_ja_JA.properties` |
+| 🇷🇺 | Russian | ru_RU | `Messages_ru_RU.properties` |
+| 🇬🇷 | Greek | el_EL | `Messages_el_EL.properties` |
+
+## How to Add a New Language
+
+### Step 1: Create the Properties File
+
+Create a new file in `src/main/resources/`:
+
+**** Messages_xx_XX.properties*
+Where `xx_XX` is the language/country code (e.g., `it_IT` for Italian).
+
+### Step 2: Add Translations
+
+Copy the content from `Messages_en.properties` and translate each value:
+
+```properties
+# Application
+app.title=Mobius - Lineage Editor di Abilità
+
+# Menu
+menu.file=File
+menu.file.open=Apri XML
+menu.file.save=Salva XML
+menu.file.exit=Esci
+
+menu.tools=Strumenti
+menu.tools.validate=Valida Abilità
+menu.tools.export=Esporta CSV
+menu.tools.theme=Tema
+menu.tools.language=Lingua
+
+# Theme
+theme.dark=Scuro
+theme.light=Chiaro
+
+# Toolbar
+toolbar.new=Nuovo
+toolbar.open=Apri
+toolbar.save=Salva
+toolbar.clone=Clona
+toolbar.delete=Elimina
+toolbar.validate=Valida
+toolbar.export=Esporta
+
+# Panels
+panel.skills=Lista Abilità
+panel.editor=Editor Abilità
+panel.search=Cerca
+
+# Tabs
+tab.basic=Attributi Base
+tab.sets=Proprietà
+tab.tables=Tabelle
+tab.effects=Effetti
+tab.conditions=Condizioni
+
+# Labels
+label.skillId=ID Abilità:
+label.name=Nome:
+label.levels=Livelli:
+label.enchant1=Gruppo Incantamento 1:
+label.enchant2=Gruppo Incantamento 2:
+label.enchant3=Gruppo Incantamento 3:
+label.enchant4=Gruppo Incantamento 4:
+label.effects=Effetti (formato XML)
+label.conditions=Condizioni (formato XML)
+
+# Buttons
+button.save=💾 Salva Modifiche
+button.addSet=Aggiungi Proprietà
+button.addTable=Aggiungi Tabella
+button.remove=Rimuovi
+button.edit=Modifica
+
+# Status
+status.ready=Pronto
+status.loaded=Caricato
+status.saved=Salvato in
+status.updated=Aggiornato
+status.created=Creato
+status.deleted=Eliminato
+
+# Success messages
+success.loaded=Caricato con successo
+success.saved=XML salvato con successo!
+success.updated=Abilità aggiornata con successo!
+success.exported=Esportazione completata con successo!
+
+# Error messages
+error.loadXML=Errore nel caricamento XML:
+error.saveXML=Errore nel salvataggio XML:
+error.noSkill=Nessuna abilità selezionata!
+error.selectSkill=Seleziona un'abilità!
+error.selectSkillDelete=Seleziona un'abilità da eliminare!
+error.invalidLevels=Valore non valido per i livelli!
+
+# Validation
+validation.title=Rapporto di Validazione
+validation.invalidID=ID non valido:
+validation.emptyName=Nome vuoto per ID:
+validation.invalidLevels=Livelli non validi per:
+validation.allValid=✅ Tutte le abilità sono valide!
+validation.errors=Trovato/i
+
+# Dialog
+dialog.about=Informazioni
+dialog.about.message=Mobius - Lineage Editor di Abilità v2.0\n\nStrumento professionale per modificare le abilità dei server Lineage 2.\n\n© 2026 Stayway\nLicenza MIT
+
+**** Update the Code*
+In SkillEditorGUI.java, add the new locale to the arrays:
+
+private final Locale[] supportedLocales = {
+    Locale.ENGLISH,
+    Locale.of("pt", "PT"),
+    Locale.of("es", "ES"),
+    Locale.of("fr", "FR"),
+    Locale.of("de", "DE"),
+    Locale.of("ro", "RO"),
+    Locale.of("ja", "JA"),
+    Locale.of("ru", "RU"),
+    Locale.of("el", "EL"),
+    Locale.of("it", "IT")  // Add new language
+};
+
+private final String[] languageNames = {
+    "English", 
+    "Português", 
+    "Español", 
+    "Français", 
+    "Deutsch",
+    "Română", 
+    "日本語", 
+    "Русский", 
+    "Ελληνικά", 
+    "Italiano"  // Add language name
+};
+
+**** Build and Test*
+mvn clean compile assembly:single
+java -jar target/LineageSkillEditor-2.0.0.jar
+
+Translation Guidelines
+Keep the same property keys - Only translate the values
+Preserve placeholders like %d, %s, %n
+Test special characters (accents, non-Latin scripts)
+Consider text length - Some languages need more space
+Use language-appropriate quotes and punctuation
+
+Contributing Translations
+Fork the repository
+Add your language file
+Update the arrays in SkillEditorGUI.java
+Submit a Pull Request
+Include the language name in your PR description
+
